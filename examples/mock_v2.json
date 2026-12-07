@@ -1,0 +1,41 @@
+{
+  "model": "prompt-v2-strict-json",
+  "cases": {
+    "billing_double_charge": {
+      "output": "{\"category\": \"billing\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 195,
+      "prompt_tokens": 102,
+      "completion_tokens": 27
+    },
+    "thai_login_otp_fail": {
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"reply_lang\": \"th\", \"needs_escalation\": true}",
+      "latency_ms": 230,
+      "prompt_tokens": 118,
+      "completion_tokens": 28
+    },
+    "export_csv_crash": {
+      "output": "{\"category\": \"bug\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 170,
+      "prompt_tokens": 100,
+      "completion_tokens": 26
+    },
+    "thai_invoice_receipt": {
+      "output": "{\"category\": \"billing\", \"priority\": \"low\", \"reply_lang\": \"th\", \"needs_escalation\": false}",
+      "latency_ms": 205,
+      "prompt_tokens": 104,
+      "completion_tokens": 26
+    },
+    "dark_mode_typo": {
+      "output": "{\"category\": \"bug\", \"priority\": \"low\", \"reply_lang\": \"en\", \"needs_escalation\": false}",
+      "latency_ms": 145,
+      "prompt_tokens": 90,
+      "completion_tokens": 24
+    },
+    "account_2fa_lockout": {
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 215,
+      "prompt_tokens": 96,
+      "completion_tokens": 26
+    }
+  }
+}

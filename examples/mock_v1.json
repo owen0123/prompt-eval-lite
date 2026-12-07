@@ -1,0 +1,41 @@
+{
+  "model": "prompt-v1-baseline",
+  "cases": {
+    "billing_double_charge": {
+      "output": "{\"category\": \"billing\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 210,
+      "prompt_tokens": 92,
+      "completion_tokens": 28
+    },
+    "thai_login_otp_fail": {
+      "output": "Sure! Here is the classification:\n{\"category\": \"account\", \"priority\": \"high\", \"reply_lang\": \"th\", \"needs_escalation\": true}",
+      "latency_ms": 340,
+      "prompt_tokens": 110,
+      "completion_tokens": 35
+    },
+    "export_csv_crash": {
+      "output": "{\"category\": \"bug\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 185,
+      "prompt_tokens": 95,
+      "completion_tokens": 26
+    },
+    "thai_invoice_receipt": {
+      "output": "{\"category\": \"billing\", \"priority\": \"medium\", \"reply_lang\": \"th\", \"needs_escalation\": false}",
+      "latency_ms": 260,
+      "prompt_tokens": 98,
+      "completion_tokens": 27
+    },
+    "dark_mode_typo": {
+      "output": "{\"category\": \"bug\", \"priority\": \"low\", \"reply_lang\": \"en\", \"needs_escalation\": false}",
+      "latency_ms": 150,
+      "prompt_tokens": 85,
+      "completion_tokens": 24
+    },
+    "account_2fa_lockout": {
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"reply_lang\": \"en\", \"needs_escalation\": true}",
+      "latency_ms": 245,
+      "prompt_tokens": 90,
+      "completion_tokens": 26
+    }
+  }
+}

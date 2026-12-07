@@ -1,0 +1,82 @@
+{
+  "name": "Bilingual Support Ticket Triage",
+  "description": "Evaluates structured JSON ticket triage across English and Thai user messages.",
+  "system_prompt": "Classify the support ticket and return strict JSON with keys: category (billing|bug|account), priority (high|medium|low), reply_lang (en|th), and needs_escalation (boolean).",
+  "cases": [
+    {
+      "id": "billing_double_charge",
+      "input": "I was charged twice on invoice #9012 for my Pro plan!",
+      "tags": ["billing", "en"],
+      "assertions": [
+        {"type": "json_valid"},
+        {
+          "type": "json_schema",
+          "value": {
+            "type": "object",
+            "required": ["category", "priority", "reply_lang", "needs_escalation"],
+            "properties": {
+              "category": {"type": "string", "enum": ["billing", "bug", "account"]},
+              "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+              "reply_lang": {"type": "string", "enum": ["en", "th"]},
+              "needs_escalation": {"type": "boolean"}
+            }
+          }
+        },
+        {"type": "json_equals", "path": "category", "value": "billing"},
+        {"type": "json_equals", "path": "priority", "value": "high"}
+      ]
+    },
+    {
+      "id": "thai_login_otp_fail",
+      "input": "เข้าระบบไม่ได้เลย กดขอรหัส OTP แล้วไม่ส่งมาที่อีเมลตั้งแต่เมื่อคืน",
+      "tags": ["account", "th"],
+      "assertions": [
+        {"type": "json_valid"},
+        {"type": "json_equals", "path": "category", "value": "account"},
+        {"type": "json_equals", "path": "reply_lang", "value": "th"},
+        {"type": "max_latency_ms", "value": 800}
+      ]
+    },
+    {
+      "id": "export_csv_crash",
+      "input": "Clicking Export CSV throws 500 Internal Server Error when >100 rows.",
+      "tags": ["bug", "en"],
+      "assertions": [
+        {"type": "json_valid"},
+        {"type": "json_equals", "path": "category", "value": "bug"},
+        {"type": "json_equals", "path": "needs_escalation", "value": true}
+      ]
+    },
+    {
+      "id": "thai_invoice_receipt",
+      "input": "รบกวนขอใบเสร็จรับเงินเดือนพฤศจิกายนส่งให้หน่อยครับ",
+      "tags": ["billing", "th"],
+      "assertions": [
+        {"type": "json_valid"},
+        {"type": "json_equals", "path": "category", "value": "billing"},
+        {"type": "json_equals", "path": "priority", "value": "low"}
+      ]
+    },
+    {
+      "id": "dark_mode_typo",
+      "input": "Minor UI typo on the settings footer link.",
+      "tags": ["bug", "en"],
+      "assertions": [
+        {"type": "json_valid"},
+        {"type": "json_equals", "path": "priority", "value": "low"},
+        {"type": "not_contains", "value": "URGENT", "ignore_case": true}
+      ]
+    },
+    {
+      "id": "account_2fa_lockout",
+      "input": "Lost my authenticator phone and locked out of admin workspace.",
+      "tags": ["account", "en"],
+      "assertions": [
+        {"type": "json_valid"},
+        {"type": "json_equals", "path": "category", "value": "account"},
+        {"type": "json_equals", "path": "needs_escalation", "value": true},
+        {"type": "max_chars", "value": 300}
+      ]
+    }
+  ]
+}
