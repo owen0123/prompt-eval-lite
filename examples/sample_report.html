@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Eval Report — Bilingual Support Ticket Triage</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 28px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: #475569; margin: 0 0 20px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+    .kpi { font-size: 24px; font-weight: 700; margin-top: 4px; color: #0072B2; }
+    .lbl { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+    .banner { padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+    .banner-good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .banner-bad { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .case-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; padding: 10px 14px; }
+    .case-card summary { cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .meta { margin-left: auto; font-weight: 400; font-size: 13px; color: #64748b; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .pass { background: #dbeafe; color: #0072B2; }
+    .fail { background: #ffedd5; color: #c2410c; }
+    .case-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .ok { color: #047857; }
+    .err, .err-msg { color: #b91c1c; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Bilingual Support Ticket Triage</h1>
+    <p class="sub">Model: <code>prompt-v2-strict-json</code> &middot; Generated: 2026-12-07T03:33:12+00:00</p>
+    <div class="banner banner-good"><strong>Baseline Comparison:</strong> 66.7% &rarr; 100.0% (+33.3 pp) &middot; Fixes: 2 &middot; Regressions: 0</div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Pass Rate</div><div class="kpi">100.0% (6/6)</div></div>
+      <div class="card"><div class="lbl">p50 Latency</div><div class="kpi">200.0 ms</div></div>
+      <div class="card"><div class="lbl">p95 Latency</div><div class="kpi">226.2 ms</div></div>
+      <div class="card"><div class="lbl">Total Tokens</div><div class="kpi">767</div></div>
+    </div>
+    <div class="panel">
+      <div class="lbl" style="margin-bottom:8px;">Per-Case Latency &amp; Status (Blue = Pass, Vermilion = Fail)</div>
+      <svg viewBox="0 0 600 204" width="100%" height="204" role="img" aria-label="Per-case latency chart"><text x="0" y="27" font-size="12" fill="#1e293b" font-family="monospace">billing_double_charg</text><rect x="175" y="14" width="288.3" height="18" rx="4" fill="#0072B2" /><text x="470.3" y="27" font-size="11" fill="#475569">195.0 ms</text><text x="0" y="57" font-size="12" fill="#1e293b" font-family="monospace">thai_login_otp_fail</text><rect x="175" y="44" width="340.0" height="18" rx="4" fill="#0072B2" /><text x="522.0" y="57" font-size="11" fill="#475569">230.0 ms</text><text x="0" y="87" font-size="12" fill="#1e293b" font-family="monospace">export_csv_crash</text><rect x="175" y="74" width="251.3" height="18" rx="4" fill="#0072B2" /><text x="433.3" y="87" font-size="11" fill="#475569">170.0 ms</text><text x="0" y="117" font-size="12" fill="#1e293b" font-family="monospace">thai_invoice_receipt</text><rect x="175" y="104" width="303.0" height="18" rx="4" fill="#0072B2" /><text x="485.0" y="117" font-size="11" fill="#475569">205.0 ms</text><text x="0" y="147" font-size="12" fill="#1e293b" font-family="monospace">dark_mode_typo</text><rect x="175" y="134" width="214.3" height="18" rx="4" fill="#0072B2" /><text x="396.3" y="147" font-size="11" fill="#475569">145.0 ms</text><text x="0" y="177" font-size="12" fill="#1e293b" font-family="monospace">account_2fa_lockout</text><rect x="175" y="164" width="317.8" height="18" rx="4" fill="#0072B2" /><text x="499.8" y="177" font-size="11" fill="#475569">215.0 ms</text></svg>
+    </div>
+    
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>billing_double_charge</code>
+                <span class="meta">195.0 ms &middot; 129 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_schema</code>: JSON matches schema.</li><li class="ok"><code>json_equals</code>: category == &#x27;billing&#x27;.</li><li class="ok"><code>json_equals</code>: priority == &#x27;high&#x27;.</li></ul>
+                <pre>{&quot;category&quot;: &quot;billing&quot;, &quot;priority&quot;: &quot;high&quot;, &quot;reply_lang&quot;: &quot;en&quot;, &quot;needs_escalation&quot;: true}</pre>
+              </div>
+            </details>
+            
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>thai_login_otp_fail</code>
+                <span class="meta">230.0 ms &middot; 146 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_equals</code>: category == &#x27;account&#x27;.</li><li class="ok"><code>json_equals</code>: reply_lang == &#x27;th&#x27;.</li><li class="ok"><code>max_latency_ms</code>: Latency 230.0 ms &lt;= 800.0 ms.</li></ul>
+                <pre>{&quot;category&quot;: &quot;account&quot;, &quot;priority&quot;: &quot;high&quot;, &quot;reply_lang&quot;: &quot;th&quot;, &quot;needs_escalation&quot;: true}</pre>
+              </div>
+            </details>
+            
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>export_csv_crash</code>
+                <span class="meta">170.0 ms &middot; 126 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_equals</code>: category == &#x27;bug&#x27;.</li><li class="ok"><code>json_equals</code>: needs_escalation == True.</li></ul>
+                <pre>{&quot;category&quot;: &quot;bug&quot;, &quot;priority&quot;: &quot;high&quot;, &quot;reply_lang&quot;: &quot;en&quot;, &quot;needs_escalation&quot;: true}</pre>
+              </div>
+            </details>
+            
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>thai_invoice_receipt</code>
+                <span class="meta">205.0 ms &middot; 130 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_equals</code>: category == &#x27;billing&#x27;.</li><li class="ok"><code>json_equals</code>: priority == &#x27;low&#x27;.</li></ul>
+                <pre>{&quot;category&quot;: &quot;billing&quot;, &quot;priority&quot;: &quot;low&quot;, &quot;reply_lang&quot;: &quot;th&quot;, &quot;needs_escalation&quot;: false}</pre>
+              </div>
+            </details>
+            
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>dark_mode_typo</code>
+                <span class="meta">145.0 ms &middot; 114 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_equals</code>: priority == &#x27;low&#x27;.</li><li class="ok"><code>not_contains</code>: Forbidden substring absent.</li></ul>
+                <pre>{&quot;category&quot;: &quot;bug&quot;, &quot;priority&quot;: &quot;low&quot;, &quot;reply_lang&quot;: &quot;en&quot;, &quot;needs_escalation&quot;: false}</pre>
+              </div>
+            </details>
+            
+            <details class="case-card">
+              <summary>
+                <span class="badge pass">PASS</span>
+                <code>account_2fa_lockout</code>
+                <span class="meta">215.0 ms &middot; 122 tok</span>
+              </summary>
+              <div class="case-body">
+                
+                <ul><li class="ok"><code>json_valid</code>: Valid JSON output.</li><li class="ok"><code>json_equals</code>: category == &#x27;account&#x27;.</li><li class="ok"><code>json_equals</code>: needs_escalation == True.</li><li class="ok"><code>max_chars</code>: Length 89 &lt;= 300.</li></ul>
+                <pre>{&quot;category&quot;: &quot;account&quot;, &quot;priority&quot;: &quot;high&quot;, &quot;reply_lang&quot;: &quot;en&quot;, &quot;needs_escalation&quot;: true}</pre>
+              </div>
+            </details>
+            
+  </div>
+</body>
+</html>
